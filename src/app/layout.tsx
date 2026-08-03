@@ -4,6 +4,7 @@ import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/lib/theme/ThemeProvider";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
+import { LegalFooter } from "./_legal/LegalPage";
 
 // SPEEDY TL – Redesign v2 ("Royal Navy + Royal Gold", seriös/luxuriös/premium).
 // Zwei-Font-System statt reinem UI-Sans: Inter fürs Fließtext/UI (seriös,
@@ -76,6 +77,7 @@ export default function RootLayout({
         <ThemeProvider>
           <LocaleProvider>{children}</LocaleProvider>
         </ThemeProvider>
+        <LegalFooter />
       </body>
     </html>
   );
