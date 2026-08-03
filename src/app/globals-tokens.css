@@ -1,0 +1,87 @@
+/* SPEEDY TL – Design-Tokens v2 ("Royal Navy + Royal Gold").
+   Ersetzt das helle v1-Theme komplett: der Kunde will ein seriöses,
+   luxuriöses, premium wirkendes, DUNKLES Theme – Royal-Navy als
+   dominante Grundfarbe (nicht nur Akzent auf Weiß), Royal-Gold als
+   Premium-Akzent. Ein Elevation-System (surface-0..3), ein Glow/Glass-Set
+   für den 3D-Hero und die Karten, bewusst sparsam eingesetzt (EL-Prinzip:
+   "Premium means restraint"). */
+
+:root {
+  /* Royal Navy – FESTE Markenskala, NICHT theme-abhängig. Wird u.a. als
+     Text-/Icon-Farbe auf Gold-Flächen verwendet (z.B. `text-navy-950` in
+     Gold-Buttons) – müsste dort in jedem Theme dunkel bleiben, sonst bricht
+     der Kontrast. Deshalb bewusst als feste Hex-Werte statt Theme-Variablen. */
+  --color-navy-950: #050b18;
+  --color-navy-900: #0a1530;
+  --color-navy-800: #0f1e42;
+  --color-navy-700: #16295c;
+  --color-navy-600: #1f3a78;
+  --color-navy-500: #2c4d99;
+
+  /* Royal Gold – Premium-Akzent, bleibt in beiden Themes dieselbe Farbfamilie
+     (Gold auf Creme wirkt genauso premium wie Gold auf Navy). */
+  --color-gold-300: #f3e3ab;
+  --color-gold-400: #e2c05f;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #a9821b;
+  --color-gold-700: #7a5f17;
+
+  /* Theme-ABHÄNGIGE Oberflächen/Text – Redesign v11 (Hell/Dunkel-Umschalter,
+     Kundenwunsch: "erstelle ein switscher button im header mit hell und
+     dunkle"). Als reine RGB-Triplets (ohne `rgb()`/`#`) definiert, damit
+     Tailwind sein `rgb(var(--x) / <alpha-value>)`-Muster anwenden kann –
+     das erhält die Opacity-Modifier-Syntax (z.B. `bg-surface/40`), die im
+     Code an vielen Stellen bereits genutzt wird. Dunkel = Standard/Default
+     (unverändert das bisherige Theme), Hell nur über `[data-theme="light"]`
+     unten. */
+  --color-bg: 5 11 24; /* = navy-950 */
+  --color-bg-subtle: 10 21 48; /* = navy-900 */
+  --color-surface: 22 41 92; /* = navy-700 */
+  --color-surface-hover: 31 58 120; /* = navy-600 */
+  --color-text-primary: 245 247 251;
+  --color-text-secondary: 170 180 204;
+  --color-text-muted: 115 130 163;
+  --color-border: rgba(245, 247, 251, 0.1);
+  --color-border-strong: rgba(201, 162, 39, 0.35);
+
+  /* Glasmorphismus-Tönung getrennt von `--color-surface`, weil Glass-Karten
+     in Hell einen WEISSEN statt navy-getönten Unterton brauchen, auch wenn
+     `surface` (z.B. Icon-Kreise) navy-basiert bliebe. */
+  --glass-tint: 22 41 92;
+  --glass-alpha: 0.26;
+  --glass-strong-tint: 5 11 24;
+  --glass-strong-alpha: 0.58;
+  --chip-tint: 22 41 92;
+  --chip-alpha: 0.4;
+
+  /* Elevation / Glow – sparsam, ein Lichtquellen-System */
+  --shadow-elevate: 0 12px 32px rgba(2, 6, 20, 0.45), 0 2px 8px rgba(2, 6, 20, 0.3);
+  --shadow-gold-glow: 0 0 0 1px rgba(201, 162, 39, 0.25), 0 8px 28px rgba(201, 162, 39, 0.12);
+}
+
+/* Helles Theme – Kundenwunsch: "erstelle eine hellere version aber soll
+   die weiss farbe nicht so stark" – deshalb bewusst ein warmes, gedämpftes
+   Elfenbein/Creme (`247 244 236` statt reinem `255 255 255`) als hellste
+   Fläche, kein reines Weiß irgendwo im Theme. Marken-Skalen (navy-*, gold-*)
+   bleiben unverändert – nur Hintergrund/Text/Oberflächen drehen sich um. */
+:root[data-theme="light"] {
+  --color-bg: 247 244 236;
+  --color-bg-subtle: 238 232 216;
+  --color-surface: 250 247 240;
+  --color-surface-hover: 240 234 219;
+  --color-text-primary: 16 25 47;
+  --color-text-secondary: 71 83 112;
+  --color-text-muted: 116 128 152;
+  --color-border: rgba(16, 25, 47, 0.12);
+  --color-border-strong: rgba(169, 130, 27, 0.4);
+
+  --glass-tint: 255 255 255;
+  --glass-alpha: 0.55;
+  --glass-strong-tint: 255 255 255;
+  --glass-strong-alpha: 0.78;
+  --chip-tint: 255 255 255;
+  --chip-alpha: 0.55;
+
+  --shadow-elevate: 0 12px 32px rgba(16, 25, 47, 0.12), 0 2px 8px rgba(16, 25, 47, 0.08);
+  --shadow-gold-glow: 0 0 0 1px rgba(169, 130, 27, 0.3), 0 8px 28px rgba(169, 130, 27, 0.14);
+}
