@@ -141,7 +141,7 @@ body::before {
   background: var(--color-gold-700);
 }
 
-/* Kundenlogo-Marquee (ClientLogoMarquee.tsx): als reines CSS statt über
+/* Städte-Laufband (CityMarquee.tsx): als reines CSS statt über
    tailwind.config.ts' `theme.extend.animation/keyframes` definiert. Grund:
    Änderungen an der Tailwind-Config werden von manchen `next dev`-Setups
    nicht automatisch übernommen (Neustart nötig) – reines CSS in einer

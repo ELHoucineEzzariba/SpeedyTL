@@ -27,7 +27,6 @@ const fr = {
       "SPEEDY TL conçoit et opère des chaînes de transport fiables pour les entreprises marocaines. Flotte dédiée, suivi permanent, livraison engagée.",
     ctaPrimary: "Demander un devis",
     ctaSecondary: "Découvrir notre expertise",
-    trustedBy: "Ils nous font confiance",
   },
   stats: {
     years: "Années d'expérience",
@@ -165,7 +164,6 @@ const en: typeof fr = {
       "SPEEDY TL designs and operates reliable transport chains for Moroccan businesses. Dedicated fleet, continuous tracking, committed delivery.",
     ctaPrimary: "Request a quote",
     ctaSecondary: "Discover our expertise",
-    trustedBy: "Trusted by",
   },
   stats: {
     years: "Years of experience",
@@ -299,7 +297,6 @@ const ar: typeof fr = {
       "تصمم SPEEDY TL وتدير سلاسل نقل موثوقة للشركات المغربية. أسطول مخصص، تتبع مستمر، وتسليم ملتزم به.",
     ctaPrimary: "اطلب عرض سعر",
     ctaSecondary: "اكتشف خبراتنا",
-    trustedBy: "يثقون بنا",
   },
   stats: {
     years: "سنوات من الخبرة",

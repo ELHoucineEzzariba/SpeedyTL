@@ -1,6 +1,6 @@
 // SPEEDY TL – Startseite, Redesign v2 ("Royal Navy + Royal Gold", seriös/
 // luxuriös/premium, 3D-animiert). Setzt alle Sektionen zusammen: Hero
-// (echtes 3D-LKW-Modell + HeroContent + Kundenlogo-Marquee direkt darunter),
+// (echtes 3D-LKW-Modell + HeroContent + Städte-Laufband direkt darunter),
 // Kennzahlen, Notre expertise (Redesign v8: verschmolzene Services+Netzwerk-
 // Sektion, siehe ExpertiseSection.tsx), Ablauf, Referenzen, Kontaktformular.
 
@@ -9,7 +9,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero3DScene } from "@/components/hero/Hero3DScene";
 import { HeroContent } from "@/components/hero/HeroContent";
-import { ClientLogoMarquee } from "@/components/hero/ClientLogoMarquee";
+import { CityMarquee } from "@/components/hero/CityMarquee";
 import { TrustedByLabel } from "@/components/hero/TrustedByLabel";
 import { StatsSection } from "@/components/stats/StatsSection";
 import { ProcessSteps } from "@/components/process/ProcessSteps";
@@ -96,10 +96,10 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Kundenlogo-Marquee direkt unter dem 3D-LKW, wie gewünscht. */}
+          {/* Laufband mit Städten unter dem Lkw. */}
           <div className="relative z-10 border-t border-border py-8 sm:py-10">
             <TrustedByLabel />
-            <ClientLogoMarquee />
+            <CityMarquee />
           </div>
         </section>
 
