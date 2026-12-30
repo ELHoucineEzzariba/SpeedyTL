@@ -137,6 +137,13 @@ const fr = {
     toLight: "Passer au thème clair",
     toDark: "Passer au thème sombre",
   },
+  demo: {
+    notice: "Projet de portfolio : maquette du site, pas le site officiel de l'entreprise.",
+    cities: "Villes desservies",
+    successTitle: "Démo : aucune donnée envoyée",
+    successBody: "Vos données sont restées dans votre navigateur. Sur le vrai site, la demande partirait maintenant à l'entreprise.",
+    formNote: "Dans cette démo, le formulaire n'envoie rien.",
+  },
   language: {
     label: "Langue",
   },
@@ -264,6 +271,13 @@ const en: typeof fr = {
     toLight: "Switch to light theme",
     toDark: "Switch to dark theme",
   },
+  demo: {
+    notice: "Portfolio project: a design draft, not the company's official website.",
+    cities: "Cities on the route",
+    successTitle: "Demo: nothing was sent",
+    successBody: "Your details stayed in your browser. On the real site, the request would now go to the company.",
+    formNote: "In this demo the form does not send anything.",
+  },
   language: {
     label: "Language",
   },
@@ -388,6 +402,13 @@ const ar: typeof fr = {
   theme: {
     toLight: "التبديل إلى الوضع الفاتح",
     toDark: "التبديل إلى الوضع الداكن",
+  },
+  demo: {
+    notice: "مشروع ضمن معرض أعمال: نموذج تصميم، وليس الموقع الرسمي للشركة.",
+    cities: "المدن على المسار",
+    successTitle: "عرض تجريبي: لم يُرسل أي شيء",
+    successBody: "بقيت بياناتك في متصفحك. في الموقع الحقيقي كان الطلب سيصل الآن إلى الشركة.",
+    formNote: "في هذا العرض التجريبي لا يرسل النموذج أي شيء.",
   },
   language: {
     label: "اللغة",

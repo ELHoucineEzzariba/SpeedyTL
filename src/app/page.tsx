@@ -16,11 +16,14 @@ import { ProcessSteps } from "@/components/process/ProcessSteps";
 import { AboutSection } from "@/components/about/AboutSection";
 import { ExpertiseSection } from "@/components/expertise/ExpertiseSection";
 import { QuoteForm } from "@/components/contact/QuoteForm";
+import { DemoHinweis } from "@/components/layout/DemoHinweis";
+import { DEMO } from "@/lib/demo";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 
 export default function Home() {
   return (
     <div id="top">
+      {DEMO && <DemoHinweis />}
       <Header />
 
       <main>
@@ -58,7 +61,7 @@ export default function Home() {
                 linke Textbereich etwas dunkler/kontrastreicher bleibt als
                 die reine Fotovorlage. */}
             <Image
-              src="/images/bg.png"
+              src="/images/bg.webp"
               alt=""
               fill
               priority
@@ -100,7 +103,8 @@ export default function Home() {
           </div>
         </section>
 
-        <StatsSection />
+        {/* Die Kennzahlen sind Platzhalter, deshalb zeigt die Demo sie nicht. */}
+        {!DEMO && <StatsSection />}
 
         <AboutSection />
 

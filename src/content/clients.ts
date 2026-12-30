@@ -19,7 +19,7 @@ export type Client = {
   logo: string;
 };
 
-export const CLIENTS: Client[] = [
+export const CLIENTS: Client[] = process.env.NEXT_PUBLIC_DEMO === "1" ? [] : [
   { id: "dhl", name: "DHL", logo: "/images/clients/dhl.png" },
   { id: "stellantis", name: "Stellantis Maroc", logo: "/images/clients/stellantis.png" },
   { id: "magna-seating", name: "Magna Seating", logo: "/images/clients/magna-seating.png" },

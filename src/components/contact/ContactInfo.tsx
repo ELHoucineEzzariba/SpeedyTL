@@ -44,6 +44,7 @@ export function ContactInfo() {
             <MapPin size={18} className="mt-0.5 shrink-0 text-gold-500" />
             <span>{COMPANY_ADDRESS}</span>
           </li>
+          {COMPANY_PHONE_LANDLINE && (
           <li>
             <a
               href={`tel:${COMPANY_PHONE_LANDLINE.replace(/\s/g, "")}`}
@@ -53,6 +54,8 @@ export function ContactInfo() {
               {COMPANY_PHONE_LANDLINE}
             </a>
           </li>
+          )}
+          {COMPANY_PHONE_MOBILE && (
           <li>
             <a
               href={`tel:${COMPANY_PHONE_MOBILE.replace(/\s/g, "")}`}
@@ -62,6 +65,8 @@ export function ContactInfo() {
               {COMPANY_PHONE_MOBILE}
             </a>
           </li>
+          )}
+          {COMPANY_EMAIL && (
           <li>
             <a
               href={`mailto:${COMPANY_EMAIL}`}
@@ -71,6 +76,7 @@ export function ContactInfo() {
               {COMPANY_EMAIL}
             </a>
           </li>
+          )}
         </ul>
       </div>
     </motion.div>

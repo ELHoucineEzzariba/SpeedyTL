@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { UI_ICON } from "@/lib/ui/icons";
 import {
+  COMPANY_ADDRESS,
   COMPANY_PHONE_LANDLINE,
   COMPANY_EMAIL,
 } from "@/content/company";
@@ -69,6 +70,8 @@ export function Footer() {
               {t.footer.contactLabel}
             </p>
             <div className="mt-4 flex flex-col gap-3 text-sm text-text-secondary">
+              {!COMPANY_PHONE_LANDLINE && <span>{COMPANY_ADDRESS}</span>}
+              {COMPANY_PHONE_LANDLINE && (
               <a
                 href={`tel:${COMPANY_PHONE_LANDLINE.replace(/\s/g, "")}`}
                 className="flex items-center gap-2.5 transition-colors hover:text-gold-400"
@@ -76,6 +79,8 @@ export function Footer() {
                 <UI_ICON.phone size={16} className="text-gold-500" />
                 {COMPANY_PHONE_LANDLINE}
               </a>
+              )}
+              {COMPANY_EMAIL && (
               <a
                 href={`mailto:${COMPANY_EMAIL}`}
                 className="flex items-center gap-2.5 transition-colors hover:text-gold-400"
@@ -83,6 +88,7 @@ export function Footer() {
                 <UI_ICON.mail size={16} className="text-gold-500" />
                 {COMPANY_EMAIL}
               </a>
+              )}
             </div>
           </div>
         </div>

@@ -224,7 +224,7 @@ export function TruckModel() {
             anchorX="center"
             anchorY="middle"
             letterSpacing={0.1}
-            font={undefined}
+            font="/fonts/Inter-Bold.ttf"
             onSync={handleTextSync}
           >
             SPEEDY TL

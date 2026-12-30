@@ -129,7 +129,7 @@ export function Hero3DScene() {
           <ambientLight intensity={0.35} />
           <directionalLight position={[4, 5, 3]} intensity={0.6} color="#8FA3D9" />
           <directionalLight position={[-4, 2, -3]} intensity={1.1} color="#C9A227" />
-          <Environment preset="city" environmentIntensity={0.4} />
+          <Environment files="/hdri/potsdamer_platz_1k.hdr" environmentIntensity={0.4} />
 
           <Suspense fallback={<LoadingPlaceholder />}>
             <TruckModel />

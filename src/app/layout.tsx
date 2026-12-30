@@ -4,6 +4,7 @@ import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/lib/theme/ThemeProvider";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
+import { DEMO } from "@/lib/demo";
 import { LegalFooter } from "./_legal/LegalPage";
 
 // SPEEDY TL – Redesign v2 ("Royal Navy + Royal Gold", seriös/luxuriös/premium).
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
     apple: "/icons/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+  // Die Vorschau soll in Suchmaschinen nicht neben der echten Firmenseite stehen.
+  ...(DEMO && { robots: { index: false, follow: false } }),
   openGraph: { images: ["/images/og/og-image.png"] },
   twitter: { card: "summary_large_image", images: ["/images/og/og-image.png"] },
 };

@@ -22,8 +22,30 @@
 // undurchsichtigen Karte.
 
 import { CLIENTS } from "@/content/clients";
+import { DEMO } from "@/lib/demo";
+
+const STAEDTE = ["Tanger", "Tétouan", "Kénitra", "Rabat", "Casablanca", "Settat", "Marrakech", "Agadir", "Meknès", "Fès"];
 
 export function ClientLogoMarquee() {
+  if (DEMO) {
+    return (
+      <div className="w-full overflow-hidden">
+        <ul className="animate-speedy-marquee flex w-max items-center">
+          {[...STAEDTE, ...STAEDTE].map((stadt, index) => (
+            <li
+              key={`${stadt}-${index}`}
+              aria-hidden={index >= STAEDTE.length}
+              className="flex items-center text-xl font-semibold text-text-primary sm:text-2xl"
+            >
+              {stadt}
+              <span className="mx-5 h-px w-12 bg-gold-500 sm:w-20" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   const track = [...CLIENTS, ...CLIENTS];
 
   return (

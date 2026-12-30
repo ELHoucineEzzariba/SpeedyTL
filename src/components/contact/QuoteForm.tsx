@@ -22,6 +22,7 @@ import type {
   QuoteRequestFieldErrors,
   QuoteRequestInput,
 } from "@/types/quoteRequest";
+import { DEMO } from "@/lib/demo";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 
 const EMPTY_INPUT: QuoteRequestInput = {
@@ -81,6 +82,13 @@ export function QuoteForm() {
     const hasEmptyRequiredField = REQUIRED_FIELDS.some((key) => !values[key].trim());
     if (hasEmptyRequiredField) return;
 
+    if (DEMO) {
+      setState("success");
+      setValues(EMPTY_INPUT);
+      setTouched({});
+      return;
+    }
+
     setState("submitting");
     setFormError(null);
     setFieldErrors({});
@@ -117,9 +125,9 @@ export function QuoteForm() {
         className="glass-strong rounded-card p-8 text-center"
       >
         <h3 className="font-sans text-lg font-semibold tracking-tight text-text-primary">
-          {t.contact.form.successTitle}
+          {DEMO ? t.demo.successTitle : t.contact.form.successTitle}
         </h3>
-        <p className="mt-2 text-sm text-text-secondary">{t.contact.form.successBody}</p>
+        <p className="mt-2 text-sm text-text-secondary">{DEMO ? t.demo.successBody : t.contact.form.successBody}</p>
         <button
           type="button"
           onClick={() => setState("idle")}

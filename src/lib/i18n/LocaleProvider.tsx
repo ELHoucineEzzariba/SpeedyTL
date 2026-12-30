@@ -22,6 +22,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { DEMO } from "@/lib/demo";
 import { translations, RTL_LOCALES, type Locale } from "./translations";
 
 const STORAGE_KEY = "speedy-locale";
@@ -44,6 +45,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "fr" || stored === "en" || stored === "ar") {
       setLocaleState(stored);
+    } else if (DEMO) {
+      // Die Vorschau sehen vor allem Leute ohne Französisch.
+      const browser = navigator.language.slice(0, 2);
+      setLocaleState(browser === "fr" || browser === "ar" ? browser : "en");
     }
   }, []);
 

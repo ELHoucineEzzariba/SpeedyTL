@@ -81,7 +81,7 @@ export function ExpertiseSection() {
           transition={{ duration: 0.6 }}
         >
           <Image
-            src="/images/map2.png"
+            src="/images/map2.webp"
             alt={t.expertise.mapAlt}
             width={612}
             height={408}
